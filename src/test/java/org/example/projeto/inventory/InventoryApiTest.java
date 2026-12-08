@@ -206,6 +206,53 @@ class InventoryApiTest {
         assertThat(orderRepository.count()).isEqualTo(1);
     }
 
+    @Test
+    void concurrentOppositeItemOrderDoesNotDeadlockAndDebitsConsistently() throws Exception {
+        long productA = createProduct("SKU-ORD-A", "Produto A", 1);
+        long productB = createProduct("SKU-ORD-B", "Produto B", 1);
+
+        // Payloads em ordens opostas: sem ordenação por productId, A→B vs B→A pode deadlock.
+        Map<String, Object> orderAThenB = Map.of(
+                "items", List.of(
+                        Map.of("productId", productA, "quantity", 1),
+                        Map.of("productId", productB, "quantity", 1)
+                )
+        );
+        Map<String, Object> orderBThenA = Map.of(
+                "items", List.of(
+                        Map.of("productId", productB, "quantity", 1),
+                        Map.of("productId", productA, "quantity", 1)
+                )
+        );
+
+        int threads = 2;
+        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        CountDownLatch ready = new CountDownLatch(threads);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger created = new AtomicInteger();
+        AtomicInteger conflicts = new AtomicInteger();
+
+        try {
+            Future<?> first = executor.submit(
+                    () -> placeOrderConcurrently(orderAThenB, ready, start, created, conflicts));
+            Future<?> second = executor.submit(
+                    () -> placeOrderConcurrently(orderBThenA, ready, start, created, conflicts));
+
+            assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+            start.countDown();
+            first.get(15, TimeUnit.SECONDS);
+            second.get(15, TimeUnit.SECONDS);
+        } finally {
+            executor.shutdownNow();
+        }
+
+        assertThat(created.get()).isEqualTo(1);
+        assertThat(conflicts.get()).isEqualTo(1);
+        assertThat(productRepository.findById(productA).orElseThrow().getStockQuantity()).isEqualTo(0);
+        assertThat(productRepository.findById(productB).orElseThrow().getStockQuantity()).isEqualTo(0);
+        assertThat(orderRepository.count()).isEqualTo(1);
+    }
+
     private void placeOrderConcurrently(
             Map<String, Object> body,
             CountDownLatch ready,

@@ -17,8 +17,10 @@
     <properties>
         <java.version>27</java.version>
         <jacoco.version>0.8.16</jacoco.version>
-        <!-- Gate de cobertura do domínio inventory (ativo em todo ./mvnw verify). -->
+        <!-- Gates de cobertura por domínio (ativos em todo ./mvnw verify). -->
         <jacoco.inventory.minimum>0.70</jacoco.inventory.minimum>
+        <jacoco.subscriptions.minimum>0.70</jacoco.subscriptions.minimum>
+        <jacoco.support.minimum>0.70</jacoco.support.minimum>
     </properties>
 
     <dependencies>
@@ -92,6 +94,14 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Suite de avaliação offline (~50 fixtures): rode com -Dgroups=evaluation -->
+                    <excludedGroups>evaluation</excludedGroups>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>${jacoco.version}</version>
@@ -130,6 +140,54 @@
                             </rules>
                             <includes>
                                 <include>org/example/projeto/inventory/**</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-subscriptions</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.subscriptions.minimum}</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                            <includes>
+                                <include>org/example/projeto/subscriptions/**</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-support</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.support.minimum}</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                            <includes>
+                                <include>org/example/projeto/support/**</include>
                             </includes>
                         </configuration>
                     </execution>

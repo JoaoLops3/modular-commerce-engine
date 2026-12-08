@@ -24,6 +24,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/projeto
       SPRING_DATASOURCE_USERNAME: projeto
       SPRING_DATASOURCE_PASSWORD: projeto
+      WEBHOOK_HMAC_SECRET: change-me-to-a-long-random-secret
     ports:
       - "8080:8080"
 

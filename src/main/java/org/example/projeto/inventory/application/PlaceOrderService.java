@@ -1,7 +1,7 @@
 package org.example.projeto.inventory.application;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import org.example.projeto.inventory.domain.InsufficientStockException;
 import org.example.projeto.inventory.domain.Order;
 import org.example.projeto.inventory.domain.OrderStatus;
@@ -24,6 +24,8 @@ public class PlaceOrderService {
 
     /**
      * Reserva estoque com UPDATE condicional atômico por item.
+     * Debita sempre em ordem crescente de {@code productId} para evitar deadlock
+     * entre pedidos multi-item concorrentes (ex.: A→B vs B→A).
      * Qualquer falha aborta a TX — nenhum débito parcial fica persistido.
      */
     @Transactional
@@ -53,8 +55,12 @@ public class PlaceOrderService {
         return orderRepository.save(order);
     }
 
+    /**
+     * Agrega quantidades e mantém {@link TreeMap} ordenado por productId
+     * (ordem estável de locks entre transações concorrentes).
+     */
     private static Map<Long, Integer> aggregateQuantities(PlaceOrderCommand command) {
-        Map<Long, Integer> aggregated = new LinkedHashMap<>();
+        Map<Long, Integer> aggregated = new TreeMap<>();
         for (PlaceOrderCommand.OrderLine line : command.items()) {
             if (line.productId() == null) {
                 throw new IllegalArgumentException("productId é obrigatório");

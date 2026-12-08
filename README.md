@@ -25,9 +25,10 @@ Copie [`.env.example`](.env.example) e exporte no shell:
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/projeto
 export SPRING_DATASOURCE_USERNAME=projeto
 export SPRING_DATASOURCE_PASSWORD=projeto
+export WEBHOOK_HMAC_SECRET=change-me-to-a-long-random-secret
 ```
 
-Sem essas variáveis o boot **falha cedo** (exceto profile `test`).
+Sem datasource (e sem `WEBHOOK_HMAC_SECRET` fora do profile `test`) o boot **falha cedo**.
 
 ### Banco + app (Docker Compose)
 
@@ -46,6 +47,7 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 27)"
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/projeto
 export SPRING_DATASOURCE_USERNAME=projeto
 export SPRING_DATASOURCE_PASSWORD=projeto
+export WEBHOOK_HMAC_SECRET=change-me-to-a-long-random-secret
 ./mvnw spring-boot:run
 ```
 
@@ -58,7 +60,8 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 27)"
 
 - JUnit + Testcontainers (Postgres 16)
 - JaCoCo report em `target/site/jacoco/`
-- Gate de **70%** de linhas no pacote `inventory` ativo em todo `./mvnw verify`
+- Gate de **70%** de linhas nos pacotes `inventory`, `subscriptions` e `support` em todo `./mvnw verify`
+- Suite de avaliação de suporte (~50 fixtures, offline): `./mvnw test -Dgroups=evaluation -DexcludedGroups=`
 
 ## Decisões de arquitetura
 

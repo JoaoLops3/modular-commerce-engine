@@ -3,6 +3,9 @@ package org.example.projeto.shared.web;
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.projeto.inventory.domain.InsufficientStockException;
 import org.example.projeto.inventory.domain.ProductNotFoundException;
+import org.example.projeto.subscriptions.domain.InvalidWebhookSignatureException;
+import org.example.projeto.support.domain.SupportMessageNotFoundException;
+import org.example.projeto.support.domain.SupportMessageNotReclassifiableException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -68,6 +71,48 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InsufficientStockException.class)
     public ResponseEntity<ApiError> handleInsufficientStock(
             InsufficientStockException ex,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiError.of(
+                        HttpStatus.CONFLICT.value(),
+                        "Conflict",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                ));
+    }
+
+    @ExceptionHandler(InvalidWebhookSignatureException.class)
+    public ResponseEntity<ApiError> handleInvalidWebhookSignature(
+            InvalidWebhookSignatureException ex,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(ApiError.of(
+                        HttpStatus.UNAUTHORIZED.value(),
+                        "Unauthorized",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                ));
+    }
+
+    @ExceptionHandler(SupportMessageNotFoundException.class)
+    public ResponseEntity<ApiError> handleSupportMessageNotFound(
+            SupportMessageNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiError.of(
+                        HttpStatus.NOT_FOUND.value(),
+                        "Not Found",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                ));
+    }
+
+    @ExceptionHandler(SupportMessageNotReclassifiableException.class)
+    public ResponseEntity<ApiError> handleSupportMessageNotReclassifiable(
+            SupportMessageNotReclassifiableException ex,
             HttpServletRequest request
     ) {
         return ResponseEntity.status(HttpStatus.CONFLICT)

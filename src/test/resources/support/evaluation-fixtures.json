@@ -1,0 +1,352 @@
+[
+  {
+    "id": "fix-01",
+    "subject": "cobrança indevida na fatura 1",
+    "message": "Fui cobrado duas vezes na fatura 1. Preciso de estorno.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-02",
+    "subject": "plano errado na assinatura 2",
+    "message": "Meu cartão foi cobrado no plano premium por engano 2.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-03",
+    "subject": "nota fiscal 3",
+    "message": "Não recebi a nota fiscal do pagamento 3.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-04",
+    "subject": "app travando 4",
+    "message": "O aplicativo fecha sozinho ao abrir pedidos 4.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-05",
+    "subject": "erro 500 no login 5",
+    "message": "Não consigo autenticar, recebo erro 500 5.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-06",
+    "subject": "lentidão no dashboard 6",
+    "message": "O painel está lento desde ontem 6.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-07",
+    "subject": "pedido atrasado 7",
+    "message": "Meu pedido 7 não chegou no prazo.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-08",
+    "subject": "rastreio sem atualização 8",
+    "message": "O código de rastreio 8 não atualiza há 5 dias.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-09",
+    "subject": "endereço de entrega 9",
+    "message": "Preciso alterar o endereço de entrega do pedido 9.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-10",
+    "subject": "reset de senha 10",
+    "message": "Não recebo o e-mail de redefinição de senha 10.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-11",
+    "subject": "2FA bloqueado 11",
+    "message": "Meu 2FA não funciona e fiquei sem acesso 11.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-12",
+    "subject": "alterar e-mail 12",
+    "message": "Quero trocar o e-mail da conta 12.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-13",
+    "subject": "elogio atendimento 13",
+    "message": "Só gostaria de agradecer o suporte 13.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-14",
+    "subject": "parceria comercial 14",
+    "message": "Tenho interesse em parceria B2B 14.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-15",
+    "subject": "dúvida genérica 15",
+    "message": "Onde encontro a documentação pública 15?",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-16",
+    "subject": "cobrança indevida na fatura 16",
+    "message": "Fui cobrado duas vezes na fatura 16. Preciso de estorno.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-17",
+    "subject": "plano errado na assinatura 17",
+    "message": "Meu cartão foi cobrado no plano premium por engano 17.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-18",
+    "subject": "nota fiscal 18",
+    "message": "Não recebi a nota fiscal do pagamento 18.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-19",
+    "subject": "app travando 19",
+    "message": "O aplicativo fecha sozinho ao abrir pedidos 19.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-20",
+    "subject": "erro 500 no login 20",
+    "message": "Não consigo autenticar, recebo erro 500 20.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-21",
+    "subject": "lentidão no dashboard 21",
+    "message": "O painel está lento desde ontem 21.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-22",
+    "subject": "pedido atrasado 22",
+    "message": "Meu pedido 22 não chegou no prazo.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-23",
+    "subject": "rastreio sem atualização 23",
+    "message": "O código de rastreio 23 não atualiza há 5 dias.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-24",
+    "subject": "endereço de entrega 24",
+    "message": "Preciso alterar o endereço de entrega do pedido 24.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-25",
+    "subject": "reset de senha 25",
+    "message": "Não recebo o e-mail de redefinição de senha 25.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-26",
+    "subject": "2FA bloqueado 26",
+    "message": "Meu 2FA não funciona e fiquei sem acesso 26.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-27",
+    "subject": "alterar e-mail 27",
+    "message": "Quero trocar o e-mail da conta 27.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-28",
+    "subject": "elogio atendimento 28",
+    "message": "Só gostaria de agradecer o suporte 28.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-29",
+    "subject": "parceria comercial 29",
+    "message": "Tenho interesse em parceria B2B 29.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-30",
+    "subject": "dúvida genérica 30",
+    "message": "Onde encontro a documentação pública 30?",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-31",
+    "subject": "cobrança indevida na fatura 31",
+    "message": "Fui cobrado duas vezes na fatura 31. Preciso de estorno.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-32",
+    "subject": "plano errado na assinatura 32",
+    "message": "Meu cartão foi cobrado no plano premium por engano 32.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-33",
+    "subject": "nota fiscal 33",
+    "message": "Não recebi a nota fiscal do pagamento 33.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-34",
+    "subject": "app travando 34",
+    "message": "O aplicativo fecha sozinho ao abrir pedidos 34.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-35",
+    "subject": "erro 500 no login 35",
+    "message": "Não consigo autenticar, recebo erro 500 35.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-36",
+    "subject": "lentidão no dashboard 36",
+    "message": "O painel está lento desde ontem 36.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-37",
+    "subject": "pedido atrasado 37",
+    "message": "Meu pedido 37 não chegou no prazo.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-38",
+    "subject": "rastreio sem atualização 38",
+    "message": "O código de rastreio 38 não atualiza há 5 dias.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-39",
+    "subject": "endereço de entrega 39",
+    "message": "Preciso alterar o endereço de entrega do pedido 39.",
+    "expectedCategory": "SHIPPING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-40",
+    "subject": "reset de senha 40",
+    "message": "Não recebo o e-mail de redefinição de senha 40.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-41",
+    "subject": "2FA bloqueado 41",
+    "message": "Meu 2FA não funciona e fiquei sem acesso 41.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "URGENT"
+  },
+  {
+    "id": "fix-42",
+    "subject": "alterar e-mail 42",
+    "message": "Quero trocar o e-mail da conta 42.",
+    "expectedCategory": "ACCOUNT",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-43",
+    "subject": "elogio atendimento 43",
+    "message": "Só gostaria de agradecer o suporte 43.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-44",
+    "subject": "parceria comercial 44",
+    "message": "Tenho interesse em parceria B2B 44.",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-45",
+    "subject": "dúvida genérica 45",
+    "message": "Onde encontro a documentação pública 45?",
+    "expectedCategory": "OTHER",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-46",
+    "subject": "cobrança indevida na fatura 46",
+    "message": "Fui cobrado duas vezes na fatura 46. Preciso de estorno.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-47",
+    "subject": "plano errado na assinatura 47",
+    "message": "Meu cartão foi cobrado no plano premium por engano 47.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "MEDIUM"
+  },
+  {
+    "id": "fix-48",
+    "subject": "nota fiscal 48",
+    "message": "Não recebi a nota fiscal do pagamento 48.",
+    "expectedCategory": "BILLING",
+    "expectedPriority": "LOW"
+  },
+  {
+    "id": "fix-49",
+    "subject": "app travando 49",
+    "message": "O aplicativo fecha sozinho ao abrir pedidos 49.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "HIGH"
+  },
+  {
+    "id": "fix-50",
+    "subject": "erro 500 no login 50",
+    "message": "Não consigo autenticar, recebo erro 500 50.",
+    "expectedCategory": "TECHNICAL",
+    "expectedPriority": "URGENT"
+  }
+]
