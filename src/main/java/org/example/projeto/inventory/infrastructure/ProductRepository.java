@@ -13,12 +13,13 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     /**
      * Baixa atômica: só debita se houver estoque suficiente.
      * Retorna 1 se debitou, 0 se estoque insuficiente (ou produto sumiu).
+     * Hibernate 7 types CURRENT_TIMESTAMP as Timestamp, so instant is required for the Instant field.
      */
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("""
             UPDATE Product p
             SET p.stockQuantity = p.stockQuantity - :quantity,
-                p.updatedAt = CURRENT_TIMESTAMP
+                p.updatedAt = instant
             WHERE p.id = :productId
               AND p.stockQuantity >= :quantity
             """)

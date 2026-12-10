@@ -79,6 +79,7 @@ class InventoryApiTest {
     @Test
     void placeOrderDebitsStockAtomically() {
         long productId = createProduct("SKU-OK", "Produto OK", 5);
+        var updatedAtBefore = productRepository.findById(productId).orElseThrow().getUpdatedAt();
 
         ResponseEntity<OrderResponse> response = client.post()
                 .uri("/api/inventory/orders")
@@ -91,6 +92,7 @@ class InventoryApiTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().status().name()).isEqualTo("CONFIRMED");
         assertThat(productRepository.findById(productId).orElseThrow().getStockQuantity()).isEqualTo(3);
+        assertThat(productRepository.findById(productId).orElseThrow().getUpdatedAt()).isAfter(updatedAtBefore);
         assertThat(orderRepository.count()).isEqualTo(1);
     }
 
